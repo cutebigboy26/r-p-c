@@ -103,6 +103,20 @@ class RockPaperScissorsGame:
             self.score_label.config(text=self.get_score_text())
             self.rolling = False
 
+        def determine_winner(self, player, computer):
+            if player == computer:
+                return "tie"
+
+            wins = {"Rock": "Scissors", "Paper": "Rock", "Scissors": "Paper"}
+            return "player" if wins[player] == computer else "computer"
+
+
+        def get_score_text(self):
+            return (f"Score\nPlayer: {self.player_score}\n"
+                    f"Computer: {self.computer_score}\n"
+                    f"Ties: {self.tie_score}")
+
+
 root = tk.Tk()
 RockPaperScissorsGame(root)
 root.mainloop()
