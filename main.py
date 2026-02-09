@@ -55,6 +55,54 @@ class RockPaperScissorsGame:
             self.start_round("Scissors")
 
 
+        def start_round(self, player_choice):
+            if self.rolling:
+                return
+
+            self.player_choice = player_choice
+            self.roll_count = 0
+            self.rolling = True
+
+            self.result_label.config(text="Computer choosing...")
+            self.roll_animation()
+
+        def roll_animation(self):
+            temp_choice = random.choice(self.choices)
+
+            self.choice_label.config(
+                text=f"Player: {self.player_choice}\nComputer: {temp_choice}"
+            )
+
+            self.roll_count += 1
+
+            if self.roll_count < 15:
+                self.root.after(80, self.roll_animation)
+            else:
+                self.finish_round()
+
+
+        def finish_round(self):
+            self.computer_choice = random.choice(self.choices)
+
+            self.choice_label.config(
+                text=f"Player: {self.player_choice}\nComputer: {self.computer_choice}"
+            )
+
+            winner = self.determine_winner(self.player_choice, self.computer_choice)
+
+            if winner == "player":
+                self.player_score += 1
+                self.result_label.config(text="You win!")
+            elif winner == "computer":
+                self.computer_score += 1
+                self.result_label.config(text="Computer wins!")
+            else:
+                self.tie_score += 1
+                self.result_label.config(text="It's a tie!")
+
+            self.score_label.config(text=self.get_score_text())
+            self.rolling = False
+
 root = tk.Tk()
 RockPaperScissorsGame(root)
 root.mainloop()
