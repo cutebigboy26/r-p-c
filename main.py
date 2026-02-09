@@ -36,85 +36,85 @@ class RockPaperScissorsGame:
         tk.Button(btn_frame, text="Rock", width=10,
                           command=self.choose_rock).pack(pady=5)
 
-                tk.Button(btn_frame, text="Paper", width=10,
+        tk.Button(btn_frame, text="Paper", width=10,
                           command=self.choose_paper).pack(pady=5)
 
-                tk.Button(btn_frame, text="Scissors", width=10,
+        tk.Button(btn_frame, text="Scissors", width=10,
                           command=self.choose_scissors).pack(pady=5)
 
-                self.score_label = tk.Label(self.root, text=self.get_score_text())
-                self.score_label.pack(pady=15)
+        self.score_label = tk.Label(self.root, text=self.get_score_text())
+        self.score_label.pack(pady=15)
 
-        def choose_rock(self):
-            self.start_round("Rock")
+    def choose_rock(self):
+        self.start_round("Rock")
 
-        def choose_paper(self):
-            self.start_round("Paper")
+    def choose_paper(self):
+        self.start_round("Paper")
 
-        def choose_scissors(self):
-            self.start_round("Scissors")
-
-
-        def start_round(self, player_choice):
-            if self.rolling:
-                return
-
-            self.player_choice = player_choice
-            self.roll_count = 0
-            self.rolling = True
-
-            self.result_label.config(text="Computer choosing...")
-            self.roll_animation()
-
-        def roll_animation(self):
-            temp_choice = random.choice(self.choices)
-
-            self.choice_label.config(
-                text=f"Player: {self.player_choice}\nComputer: {temp_choice}"
-            )
-
-            self.roll_count += 1
-
-            if self.roll_count < 15:
-                self.root.after(80, self.roll_animation)
-            else:
-                self.finish_round()
+    def choose_scissors(self):
+        self.start_round("Scissors")
 
 
-        def finish_round(self):
-            self.computer_choice = random.choice(self.choices)
+    def start_round(self, player_choice):
+        if self.rolling:
+            return
 
-            self.choice_label.config(
-                text=f"Player: {self.player_choice}\nComputer: {self.computer_choice}"
-            )
+        self.player_choice = player_choice
+        self.roll_count = 0
+        self.rolling = True
 
-            winner = self.determine_winner(self.player_choice, self.computer_choice)
+        self.result_label.config(text="Computer choosing...")
+        self.roll_animation()
 
-            if winner == "player":
-                self.player_score += 1
-                self.result_label.config(text="You win!")
-            elif winner == "computer":
-                self.computer_score += 1
-                self.result_label.config(text="Computer wins!")
-            else:
-                self.tie_score += 1
-                self.result_label.config(text="It's a tie!")
+    def roll_animation(self):
+        temp_choice = random.choice(self.choices)
 
-            self.score_label.config(text=self.get_score_text())
-            self.rolling = False
+        self.choice_label.config(
+            text=f"Player: {self.player_choice}\nComputer: {temp_choice}"
+        )
 
-        def determine_winner(self, player, computer):
-            if player == computer:
-                return "tie"
+        self.roll_count += 1
 
-            wins = {"Rock": "Scissors", "Paper": "Rock", "Scissors": "Paper"}
-            return "player" if wins[player] == computer else "computer"
+        if self.roll_count < 15:
+            self.root.after(80, self.roll_animation)
+        else:
+            self.finish_round()
 
 
-        def get_score_text(self):
-            return (f"Score\nPlayer: {self.player_score}\n"
-                    f"Computer: {self.computer_score}\n"
-                    f"Ties: {self.tie_score}")
+    def finish_round(self):
+        self.computer_choice = random.choice(self.choices)
+
+        self.choice_label.config(
+            text=f"Player: {self.player_choice}\nComputer: {self.computer_choice}"
+        )
+
+        winner = self.determine_winner(self.player_choice, self.computer_choice)
+
+        if winner == "player":
+            self.player_score += 1
+            self.result_label.config(text="You win!")
+        elif winner == "computer":
+            self.computer_score += 1
+            self.result_label.config(text="Computer wins!")
+        else:
+            self.tie_score += 1
+            self.result_label.config(text="It's a tie!")
+
+        self.score_label.config(text=self.get_score_text())
+        self.rolling = False
+
+    def determine_winner(self, player, computer):
+        if player == computer:
+            return "tie"
+
+        wins = {"Rock": "Scissors", "Paper": "Rock", "Scissors": "Paper"}
+        return "player" if wins[player] == computer else "computer"
+
+
+    def get_score_text(self):
+        return (f"Score\nPlayer: {self.player_score}\n"
+                f"Computer: {self.computer_score}\n"
+                f"Ties: {self.tie_score}")
 
 
 root = tk.Tk()
